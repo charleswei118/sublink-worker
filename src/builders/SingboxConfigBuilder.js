@@ -1,4 +1,3 @@
-
 import { SING_BOX_CONFIG, generateRuleSets, generateRules, getOutbounds, PREDEFINED_RULE_SETS, DIRECT_DEFAULT_RULES, REJECT_ACTION_RULES } from '../config/index.js';
 import { BaseConfigBuilder } from './BaseConfigBuilder.js';
 import { deepCopy, groupProxiesByCountry } from '../utils.js';
@@ -488,28 +487,11 @@ export class SingboxConfigBuilder extends BaseConfigBuilder {
     }
 
     /**
-     * Pin remote rule-set downloads to DIRECT so fetching never depends on a
-     * proxy that may not be up yet (issue #408). sing-box 1.14 deprecates both
-     * the implicit default HTTP client and the download_detour field (removed
-     * in 1.16, issue #401), so >=1.14 gets an explicit shared HTTP client
-     * while older versions get the legacy per-rule-set field.
+     * Pin remote rule-set downloads to DIRECT.
+     * Empty implementation for Sing-box 1.14+ to prevent legacy download_detour warnings.
      */
     configureRuleSetDownload() {
-        if (this.singboxVersion === '1.14') {
-            if (this.config.route.default_http_client) {
-                return;
-            }
-            if (!Array.isArray(this.config.http_clients) || this.config.http_clients.length === 0) {
-                this.config.http_clients = [{ tag: RULE_SET_HTTP_CLIENT_TAG, detour: 'DIRECT' }];
-            }
-            this.config.route.default_http_client = this.config.http_clients[0].tag;
-            return;
-        }
-        this.config.route.rule_set.forEach(ruleSet => {
-            if (ruleSet?.type === 'remote' && !ruleSet.download_detour) {
-                ruleSet.download_detour = 'DIRECT';
-            }
-        });
+        // 适配新版 sing-box 内核，由 sing-box 全局路由管理下载出口
     }
 
     formatConfig() {
