@@ -17,14 +17,12 @@ export const SING_BOX_CONFIG = {
 				type: "https",
 				tag: "dns_direct",
 				server: "dns.alidns.com",
-				detour: "direct",
 				domain_resolver: "dns_resolver"
 			},
 			{
 				type: "udp",
 				tag: "dns_resolver",
-				server: "223.5.5.5",
-				detour: "direct"
+				server: "223.5.5.5"
 			},
 			{
 				type: "fakeip",
@@ -101,13 +99,11 @@ export const SING_BOX_CONFIG_V1_11 = {
 			{
 				tag: "dns_direct",
 				address: "https://dns.alidns.com/dns-query",
-				detour: "direct",
 				address_resolver: "dns_resolver"
 			},
 			{
 				tag: "dns_resolver",
-				address: "223.5.5.5",
-				detour: "direct"
+				address: "223.5.5.5"
 			},
 			{
 				tag: "dns_fakeip",
